@@ -9,12 +9,12 @@
   <style>
     /* Change these colours to restyle the whole page */
     :root {
-      --cream: #fffaf0;
-      --card: #f6f1e6;
-      --green: #001d00;
-      --text: #444;
-      --muted: #656565;
-      --line: #d9d6cd;
+      --bg: #5b2a86;
+      --card: #6a3a96;
+      --heading: #fffaf0;
+      --text: #f0e8f8;
+      --muted: #dccdee;
+      --line: #8a62b0;
       --quote-bg: #6a081b;
       --quote-text: #e1e17b;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -23,13 +23,13 @@
     * { box-sizing: border-box; margin: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     body {
-      background: var(--cream);
-      color: #111;
+      background: var(--bg);
+      color: var(--heading);
       font: 400 1rem/1.6 Arial, Helvetica, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--heading); outline-offset: 5px; }
     ul { padding: 0; list-style: none; }
     .wrap { width: min(100% - 64px, 1120px); margin-inline: auto; }
 
@@ -38,7 +38,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: var(--cream);
+      background: var(--bg);
       border-bottom: 1px solid var(--line);
     }
     .site-header .wrap {
@@ -50,7 +50,7 @@
       min-height: 76px;
     }
     .wordmark {
-      color: var(--green);
+      color: var(--heading);
       font-size: 1.05rem;
       font-weight: 700;
       letter-spacing: -0.04em;
@@ -84,7 +84,7 @@
     }
     h1 {
       margin-top: 14px;
-      color: var(--green);
+      color: var(--heading);
       font-size: clamp(3.6rem, 10vw, 7.5rem);
       font-weight: 400;
       letter-spacing: -0.07em;
@@ -113,7 +113,7 @@
       padding: 0;
       overflow: hidden;
       border: 0;
-      background: #ebe4d4;
+      background: var(--card);
       color: var(--muted);
       font: inherit;
       cursor: pointer;
@@ -194,7 +194,7 @@
 
     .contact { text-align: center; }
     .contact a {
-      color: var(--green);
+      color: var(--heading);
       font-size: clamp(1.5rem, 5vw, 3rem);
       letter-spacing: -0.05em;
       text-decoration-thickness: 1px;
