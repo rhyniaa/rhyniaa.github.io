@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maczylya Rhynia | Portfolio</title>
+  <meta name="description" content="The portfolio of Maczylya Rhynia.">
+
+  <style>
+    /* Change these colours to restyle the whole page */
+    :root {
+      --cream: #fffaf0;
+      --card: #f6f1e6;
+      --green: #001d00;
+      --text: #444;
+      --muted: #656565;
+      --line: #d9d6cd;
+      --quote-bg: #6a081b;
+      --quote-text: #e1e17b;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      background: var(--cream);
+      color: #111;
+      font: 400 1rem/1.6 Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
+    ul { padding: 0; list-style: none; }
+    .wrap { width: min(100% - 64px, 1120px); margin-inline: auto; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 24px;
+      min-height: 76px;
+    }
+    .wordmark {
+      color: var(--green);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      text-decoration: none;
+    }
+    nav { display: flex; gap: clamp(18px, 2.2vw, 32px); }
+    nav a {
+      padding: 6px 0;
+      font-size: 0.8rem;
+      text-decoration: none;
+      background: linear-gradient(currentColor, currentColor) center bottom 4px / 0 1px no-repeat;
+      transition: background-size 0.3s var(--ease);
+    }
+    nav a:hover, nav a:focus-visible { background-size: 100% 1px; }
+    nav a[aria-current] { font-weight: 700; }
+
+    /* Biography */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 440px);
+      align-items: center;
+      gap: 40px;
+      padding: clamp(48px, 9vw, 112px) 0 clamp(44px, 7vw, 72px);
+    }
+    .label {
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin-top: 14px;
+      color: var(--green);
+      font-size: clamp(3.6rem, 10vw, 7.5rem);
+      font-weight: 400;
+      letter-spacing: -0.07em;
+      line-height: 1;
+    }
+    h1 span { display: block; min-height: 1em; white-space: nowrap; }
+    h1 .typing::after {
+      content: "";
+      display: inline-block;
+      width: 0.05em;
+      height: 0.76em;
+      margin-left: 0.1em;
+      background: currentColor;
+      animation: blink 0.75s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Portrait: hover to peek at the quote, click to show it */
+    .portrait {
+      --x: 50%;
+      --y: 50%;
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 10 / 11;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: #ebe4d4;
+      color: var(--muted);
+      font: inherit;
+      cursor: pointer;
+      box-shadow: 0 16px 40px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.06);
+    }
+    .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .quote {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background: var(--quote-bg);
+      color: var(--quote-text);
+      font: italic 1.5rem/1.5 Georgia, "Times New Roman", serif;
+      clip-path: circle(0 at var(--x) var(--y));
+      transition: clip-path 0.6s var(--ease);
+    }
+    @media (hover: hover) {
+      .portrait:hover .quote { clip-path: circle(76px at var(--x) var(--y)); }
+    }
+    .portrait[aria-pressed="true"] .quote { clip-path: circle(150% at var(--x) var(--y)); }
+    figcaption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-align: center;
+    }
+
+    /* Sections */
+    .block { padding: 32px 0 clamp(52px, 7vw, 76px); border-top: 1px solid var(--line); }
+    .block > h2 { margin-bottom: 24px; text-align: center; }
+    .about p { max-width: 68ch; margin: 0 auto; color: var(--text); line-height: 1.75; text-align: center; }
+    .about p + p { margin-top: 1.25rem; }
+
+    .qualities { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .qualities li {
+      padding: 20px 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      transition: transform 0.3s var(--ease);
+    }
+    .qualities li:hover { transform: translateY(-4px); }
+    h3 { font-size: 0.95rem; line-height: 1.4; }
+    .qualities p { margin-top: 6px; color: var(--muted); font-size: 0.85rem; }
+
+    .records { max-width: 670px; margin-inline: auto; }
+    .records li {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .records li:last-child { border-bottom: 0; }
+    .records p, .records time { color: var(--muted); font-size: 0.85rem; }
+    .records time { flex: none; }
+
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .thumb {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      margin-bottom: 14px;
+      object-fit: cover;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .projects h3 { margin-top: 2px; font-size: 1.05rem; font-weight: 400; }
+    .projects li > p:last-child { margin-top: 4px; color: var(--text); font-size: 0.9rem; }
+
+    .contact { text-align: center; }
+    .contact a {
+      color: var(--green);
+      font-size: clamp(1.5rem, 5vw, 3rem);
+      letter-spacing: -0.05em;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+      overflow-wrap: anywhere;
+    }
+    .contact p { margin-bottom: 12px; color: var(--text); }
+    footer {
+      padding: 24px 0 32px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .qualities { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      html { scroll-padding-top: 92px; }
+      .wrap { width: calc(100% - 40px); }
+      .site-header .wrap { padding: 12px 0 8px; }
+      nav { width: 100%; justify-content: space-between; }
+      .hero, .projects { grid-template-columns: 1fr; }
+      .thumb { aspect-ratio: 4 / 3; }
+    }
+    @media (max-width: 480px) {
+      .qualities { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="#biography">maczylya rhynia</a>
+      <nav aria-label="Main">
+        <a href="#biography" aria-current="true">Biography</a>
+        <a href="#academic">Academic</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="biography" data-section>
+      <section class="hero">
+        <div>
+          <p class="label">Biography</p>
+          <h1 aria-label="Maczylya Rhynia">
+            <span aria-hidden="true">Maczylya</span>
+            <span aria-hidden="true">Rhynia.</span>
+          </h1>
+        </div>
+        <figure>
+          <button class="portrait" type="button" aria-pressed="false" aria-label="Show my favourite quote">
+            <!-- EDIT: replace the next line with <img src="your-photo.jpg" alt="Maczylya Rhynia"> -->
+            <span>[Your photo]</span>
+            <!-- EDIT: your quote -->
+            <span class="quote">[Your favourite quote]</span>
+          </button>
+          <!-- EDIT: credit the photographer, or delete this line -->
+          <figcaption>[photo credit]</figcaption>
+        </figure>
+      </section>
+
+      <!-- EDIT: your story -->
+      <section class="block about" aria-label="About me">
+        <p>I am Maczylya Rhynia. [Say what you study or do, where, and what you care about.]</p>
+        <p>[Add how you like to work and what you're looking for next.]</p>
+      </section>
+
+      <!-- EDIT: your strengths. Copy an <li> block to add another card. -->
+      <section class="block">
+        <h2 class="label">Personal qualities</h2>
+        <ul class="qualities">
+          <li><h3>[Quality one]</h3><p>[One sentence on how you show it.]</p></li>
+          <li><h3>[Quality two]</h3><p>[One sentence on how you show it.]</p></li>
+          <li><h3>[Quality three]</h3><p>[One sentence on how you show it.]</p></li>
+          <li><h3>[Quality four]</h3><p>[One sentence on how you show it.]</p></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- EDIT: your education, newest first -->
+    <section class="block" id="academic" data-section>
+      <h2 class="label">Academic</h2>
+      <ul class="records">
+        <li><div><h3>[Course or qualification]</h3><p>[School or university]</p></div><time>[Years]</time></li>
+        <li><div><h3>[Course or qualification]</h3><p>[School or university]</p></div><time>[Years]</time></li>
+      </ul>
+    </section>
+
+    <!-- EDIT: to use a picture, replace a thumb <div> with
+         <img class="thumb" src="your-picture.jpg" alt="Describe the picture"> -->
+    <section class="block" id="work" data-section>
+      <h2 class="label">Work</h2>
+      <ul class="projects">
+        <li>
+          <div class="thumb">[Project image]</div>
+          <p class="label">[Category]</p>
+          <h3>[Project one]</h3>
+          <p>[What it is and what you did.]</p>
+        </li>
+        <li>
+          <div class="thumb">[Project image]</div>
+          <p class="label">[Category]</p>
+          <h3>[Project two]</h3>
+          <p>[What it is and what you did.]</p>
+        </li>
+        <li>
+          <div class="thumb">[Project image]</div>
+          <p class="label">[Category]</p>
+          <h3>[Project three]</h3>
+          <p>[What it is and what you did.]</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block contact" id="contact" data-section>
+      <h2 class="label">Contact</h2>
+      <p>Have a project or a question? Send me an email.</p>
+      <!-- EDIT: put your email in both places on the next line -->
+      <a href="mailto:you@example.com">you@example.com</a>
+    </section>
+  </main>
+
+  <footer class="wrap">maczylya rhynia</footer>
+
+  <script>
+    // Portrait: the quote follows the pointer, and a click shows or hides it.
+    const portrait = document.querySelector(".portrait");
+    portrait.addEventListener("pointermove", (event) => {
+      const box = portrait.getBoundingClientRect();
+      portrait.style.setProperty("--x", event.clientX - box.left + "px");
+      portrait.style.setProperty("--y", event.clientY - box.top + "px");
+    });
+    portrait.addEventListener("click", () => {
+      const shown = portrait.getAttribute("aria-pressed") === "true";
+      portrait.setAttribute("aria-pressed", String(!shown));
+    });
+
+    // Type out the name when the page opens.
+    async function typeName() {
+      const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+      const lines = [...document.querySelectorAll("h1 span")];
+      const words = lines.map((line) => line.textContent);
+      lines.forEach((line) => (line.textContent = ""));
+      await wait(400);
+      for (const [i, line] of lines.entries()) {
+        line.classList.add("typing");
+        for (const letter of words[i]) {
+          line.textContent += letter;
+          await wait(60);
+        }
+        await wait(300);
+        line.classList.remove("typing");
+      }
+    }
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) typeName();
+
+    // Make the menu link for the section on screen bold.
+    const sections = [...document.querySelectorAll("[data-section]")];
+    function markCurrent() {
+      const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      const current = atEnd
+        ? sections[sections.length - 1]
+        : sections.filter((s) => s.getBoundingClientRect().top < innerHeight / 3).pop() || sections[0];
+      for (const link of document.querySelectorAll("nav a")) {
+        if (link.hash === "#" + current.id) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+    }
+    addEventListener("scroll", markCurrent, { passive: true });
+    markCurrent();
+  </script>
+</body>
+</html>
